@@ -1,0 +1,7 @@
+Location,Unit,Subject,Description,Stage,Full Unit,Valid,Validation Note
+561 Sherbourne Street,1002,Unit Maintenance---Air Conditioning,Please place a work order for 2 thermostats,Pending,561 Sherbourne Street unit 1002,False,Sherbourne unit too short
+565 Sherbourne St.,1290,Unit Maintenance---Appliance - Stove,Bathtub is clogged,Pending,565 Sherbourne St. unit 1290,False,Sherbourne unit too short
+565 TOWNHOMES,358,Unit Maintenance---Appliance - Dryer,Bathtub is clogged,Pending,565 TOWNHOMES unit 358,False,Not found in dropdown
+15 Vena Way,1007,Unit Maintenance---Appliance - Dishwasher,Bathtub is clogged,Pending,15 Vena Way unit 1007,True,Valid
+5 Zappacosta Drive,907,Unit Maintenance---Electrical,Bathtub is clogged afadfadfafas,Pending,5 Zappacosta Drive unit 907,False,Not found in dropdown
+45 Lisgar Street,237,Unit Maintenance---Heating,Bathtub is clogged,Pending,45 Lisgar Street unit 237,False,Not found in dropdown

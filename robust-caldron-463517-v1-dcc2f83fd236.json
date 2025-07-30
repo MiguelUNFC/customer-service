@@ -1,0 +1,13 @@
+{
+  "type": "service_account",
+  "project_id": "robust-caldron-463517-v1",
+  "private_key_id": "dcc2f83fd2365ad791342407c2de41e2bd78e0f4",
+  "private_key": "-----BEGIN PRIVATE KEY-----\nMIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQCt7DLfxWy/fIBI\nKaMX+tHS7fXa9bD3Zy5CAE9zmYDUnhtA1/mYgBgxSeG/pEmVmZQvjk8mab3Ft0n2\nuQiX/8+qFfFBnCwUYvmG2pralR3y7xNVMNf7b60ZJezWzbUT0qSvD1M2QNysZtVv\n2IHRgSibkD0pAkmtvrmXXzzB2vW+8MLgyW8PV+Jufc5ZccXbGY57D5+EBQDu7V57\n3WUK8x3ehEV2thcXA1yaLJsa8C5mIvn3p+u2GFVPcl/+B5X8iuFpN2LdagXhicjV\n8Bn5aNmWOM8kehH12bJz3ipBwqgrUZdofCRAPeTdUmnNeF8yoWs8UNAwuGGzNJo9\nrQHVXk9LAgMBAAECggEALO4ohGOJwPwmXb4X6pF61C1yRqMTGQ7YReezns8Il6TS\nsJE64zkwRsdp4OrNsa6PuCtg6jEF/AZqPqk1faLx4GQzw7nXL1sUUFC4EYDVUFWP\n3oG0Qjnq82S3RxS0U08nCSyB2DGwcH9OY0sA2oEt3uZHzojPROnRIzhQx1nMA4vc\nbanV5S6K1CWebVQY8a8UI3gkzwMm7cKMr5u0VnNDu19NjF0PIUTqwuR9Z3bGlik9\n65Ug+OVLAvt9grgkb6RH9PXNazW+aT6mPIsdFwdndNVYqIkvlu4v4KXcR+cqCBDl\n5822Grg2CQ18xOjGFKxUYKkVgEkLiN4eNcQ5zWzf0QKBgQDsIj+rhj/CvF2GiDLc\nD2eB8qPDD5QwlNEBGNWqj+y7cnIfhd1Ivsh5vJOW2HJd+Ov1uk72w+mN1lD1+DxN\ntALDTU3A3pTPXOqFVwcvuZTqeVIUBlUytDBZgjTjbHkIu9qWrA9V1rZTdjMQDfNv\nHUJSShPeh7HBrDMtak0Ex5G10QKBgQC8jhKPMfZlpgm2PJRJr8CRRMo9b6+Srw0j\nnbUeHZ2abUuODxv25pryeRZHcvFdhpzUhYR+8bXBRvAB78Dgg33J6eWuOlSDBWdZ\nCixWASFWOXmHoE4LMBCA23+TNgmvqAhAjqVAxzo26Mv2g07pdDHB54iBxu0eiwd1\nAfhdnp1OWwKBgFG7WQZppVAmGskiA1igDFeyQHSXw9c860rR6cLrpikLZ+z5TKqN\nPp7EYuFncc6NBj87iXFoRkLN16ALl/PdRseKzkrfv+o2YwZcJSSju6Oc8ofz2TF/\npOyWYPAG763SN8rHK1euxdUFqI76BTSEkBwjf9UaarB6hgxGKvpoiUrBAoGAJWP3\nAjZiKh4W5vB0Z3hWs3f0suIm6uuTq3BmriYpTqpFxVHxtbBdIaApbtm4S1eaWfpw\nH8xGwqESjw/AK8VneFbNmRMwFxtHNzzxNczbk4GqO97qGwXY//SHA+Y/XXnwyPyA\ngKwBO0pGyAeZ6mmERHNpenK8KsZfIDDX05jUkOkCgYEA7BieDhEEzYSwiG41UJ4L\nqdZ8NOZV6apSGpCU5l+EEeUbDP55O+djqUpgOTSfxKBv/nNB8iZnZjtoLVPYInAk\nLTH7tM7IqTzlOXkJzrQ/Zqgy+wCu9vuo0fFeLYAAmpSk2+Fvsg2zmy3RnK6LHnu5\n1yrgmJ69aHzt4gMwXaolHuU=\n-----END PRIVATE KEY-----\n",
+  "client_email": "sheets-automation@robust-caldron-463517-v1.iam.gserviceaccount.com",
+  "client_id": "111632038917155830287",
+  "auth_uri": "https://accounts.google.com/o/oauth2/auth",
+  "token_uri": "https://oauth2.googleapis.com/token",
+  "auth_provider_x509_cert_url": "https://www.googleapis.com/oauth2/v1/certs",
+  "client_x509_cert_url": "https://www.googleapis.com/robot/v1/metadata/x509/sheets-automation%40robust-caldron-463517-v1.iam.gserviceaccount.com",
+  "universe_domain": "googleapis.com"
+}
