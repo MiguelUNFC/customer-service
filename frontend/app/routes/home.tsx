@@ -6,7 +6,7 @@ export default function Index() {
       <section className="bg-gradient-to-b from-white to-hh-light">
         <div className="max-w-6xl mx-auto px-4 py-16">
           <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight">
-            Harrington Housing Operations Dashboard
+            Harrington Housing Automation Dashboard
           </h1>
           <p className="mt-4 text-lg text-hh-gray max-w-2xl">
             Trigger automations, review outputs, and keep the team in sync. This UI will
@@ -14,20 +14,44 @@ export default function Index() {
           </p>
 
           <div className="mt-10 grid sm:grid-cols-3 gap-4">
-            <Link to="#" className="group rounded-2xl border border-gray-200 bg-white p-6 hover:shadow-md transition">
-              <h3 className="text-xl font-semibold">Run Automation</h3>
-              <p className="mt-2 text-hh-gray">Execute the maintenance-request workflow.</p>
-              <span className="mt-4 inline-block text-hh-teal group-hover:translate-x-1 transition">Launch →</span>
+            {/* Run Automation card */}
+            <Link
+              to="/automation"
+              className="group rounded-2xl border border-gray-200 bg-white p-6 hover:shadow-lg hover:border-[#27C2B5] transition"
+            >
+              <h3 className="text-xl font-semibold group-hover:text-[#27C2B5]">
+                Run Automation
+              </h3>
+              <p className="mt-2 text-hh-gray">
+                Execute the maintenance-request workflow.
+              </p>
+              <span className="mt-4 inline-block text-[#27C2B5] group-hover:translate-x-1 transition">
+                Launch →
+              </span>
             </Link>
-            <Link to="#" className="group rounded-2xl border border-gray-200 bg-white p-6 hover:shadow-md transition">
+
+            {/* View Reports card */}
+            <Link
+              to="#"
+              className="group rounded-2xl border border-gray-200 bg-white p-6 hover:shadow-md transition"
+            >
               <h3 className="text-xl font-semibold">View Reports</h3>
               <p className="mt-2 text-hh-gray">Browse CSV outputs, logs, and validations.</p>
-              <span className="mt-4 inline-block text-hh-teal group-hover:translate-x-1 transition">Open →</span>
+              <span className="mt-4 inline-block text-hh-teal group-hover:translate-x-1 transition">
+                Open →
+              </span>
             </Link>
-            <Link to="#" className="group rounded-2xl border border-gray-200 bg-white p-6 hover:shadow-md transition">
+
+            {/* Available Units card */}
+            <Link
+              to="#"
+              className="group rounded-2xl border border-gray-200 bg-white p-6 hover:shadow-md transition"
+            >
               <h3 className="text-xl font-semibold">Available Units</h3>
               <p className="mt-2 text-hh-gray">Preview & sync the current unit inventory.</p>
-              <span className="mt-4 inline-block text-hh-teal group-hover:translate-x-1 transition">Explore →</span>
+              <span className="mt-4 inline-block text-hh-teal group-hover:translate-x-1 transition">
+                Explore →
+              </span>
             </Link>
           </div>
         </div>

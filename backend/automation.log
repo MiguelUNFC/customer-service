@@ -1,0 +1,6 @@
+
+--- run start ---
+Traceback (most recent call last):
+  File "C:\Users\sacbe\OneDrive\Desktop\HousingHarrington\automation\final.py", line 1, in <module>
+    import gspread
+ModuleNotFoundError: No module named 'gspread'
