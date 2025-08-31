@@ -1,0 +1,37 @@
+import { Link } from "react-router";
+
+export default function Index() {
+  return (
+    <main>
+      <section className="bg-gradient-to-b from-white to-hh-light">
+        <div className="max-w-6xl mx-auto px-4 py-16">
+          <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight">
+            Harrington Housing Operations Dashboard
+          </h1>
+          <p className="mt-4 text-lg text-hh-gray max-w-2xl">
+            Trigger automations, review outputs, and keep the team in sync. This UI will
+            later connect to our Django + Selenium backend.
+          </p>
+
+          <div className="mt-10 grid sm:grid-cols-3 gap-4">
+            <Link to="#" className="group rounded-2xl border border-gray-200 bg-white p-6 hover:shadow-md transition">
+              <h3 className="text-xl font-semibold">Run Automation</h3>
+              <p className="mt-2 text-hh-gray">Execute the maintenance-request workflow.</p>
+              <span className="mt-4 inline-block text-hh-teal group-hover:translate-x-1 transition">Launch →</span>
+            </Link>
+            <Link to="#" className="group rounded-2xl border border-gray-200 bg-white p-6 hover:shadow-md transition">
+              <h3 className="text-xl font-semibold">View Reports</h3>
+              <p className="mt-2 text-hh-gray">Browse CSV outputs, logs, and validations.</p>
+              <span className="mt-4 inline-block text-hh-teal group-hover:translate-x-1 transition">Open →</span>
+            </Link>
+            <Link to="#" className="group rounded-2xl border border-gray-200 bg-white p-6 hover:shadow-md transition">
+              <h3 className="text-xl font-semibold">Available Units</h3>
+              <p className="mt-2 text-hh-gray">Preview & sync the current unit inventory.</p>
+              <span className="mt-4 inline-block text-hh-teal group-hover:translate-x-1 transition">Explore →</span>
+            </Link>
+          </div>
+        </div>
+      </section>
+    </main>
+  );
+}
