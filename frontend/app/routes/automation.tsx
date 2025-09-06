@@ -36,7 +36,7 @@ export default function Automation() {
         rel="noopener noreferrer"
         className="mt-8 inline-flex items-center justify-center rounded-2xl px-6 py-4 text-lg font-semibold bg-white border border-gray-200 hover:border-[#27C2B5] hover:shadow transition"
       >
-        Open Google Sheet ↗
+        Support Task Toronto 📄
       </a>
 
       <div className="mt-6">

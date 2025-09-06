@@ -51,9 +51,9 @@ def main():
         time.sleep(3)
 
         # Move to the editable cell and type
-        x, y = 563, 590  # Your captured coordinates
+        x, y = 563, 490  # Your captured coordinates
         pyautogui.moveTo(x, y, duration=0.5)
-        pyautogui.click()
+        # pyautogui.click()
         time.sleep(0.3)
         pyautogui.hotkey('ctrl', 'a')
         pyautogui.press('backspace')

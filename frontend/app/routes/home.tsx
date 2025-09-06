@@ -32,11 +32,11 @@ export default function Index() {
 
             {/* View Reports card */}
             <Link
-              to="#"
+              to="/files"
               className="group rounded-2xl border border-gray-200 bg-white p-6 hover:shadow-md transition"
             >
-              <h3 className="text-xl font-semibold">View Reports</h3>
-              <p className="mt-2 text-hh-gray">Browse CSV outputs, logs, and validations.</p>
+              <h3 className="text-xl font-semibold">View Important Links</h3>
+              <p className="mt-2 text-hh-gray">Browse important Excel Spreedsheets</p>
               <span className="mt-4 inline-block text-hh-teal group-hover:translate-x-1 transition">
                 Open →
               </span>
@@ -44,11 +44,11 @@ export default function Index() {
 
             {/* Available Units card */}
             <Link
-              to="#"
+              to="/cancellation"
               className="group rounded-2xl border border-gray-200 bg-white p-6 hover:shadow-md transition"
             >
-              <h3 className="text-xl font-semibold">Available Units</h3>
-              <p className="mt-2 text-hh-gray">Preview & sync the current unit inventory.</p>
+              <h3 className="text-xl font-semibold">Cancellation Request</h3>
+              <p className="mt-2 text-hh-gray">Execute automate workflow</p>
               <span className="mt-4 inline-block text-hh-teal group-hover:translate-x-1 transition">
                 Explore →
               </span>
