@@ -28,7 +28,7 @@ export default function ImportantLinksCard() {
         </li>
         <li>
           <a
-            href="https://docs.google.com/forms/d/e/1FAIpQLSc5hQWUHLmqzUkHEzySrM92yErj4zH8sDOP_pS_86hRJROioQ/viewform"
+            href="https://docs.google.com/forms/d/e/1FAIpQLSe9OEXLuFMRwPuuOffrP7gxIbjs3iM19y2ZXmnmhTmHO_k7Vg/viewform"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-block w-full px-4 py-2 text-sm font-medium text-black bg-teal border border-teal rounded-lg hover:bg-[#27C2B5] hover:border-[#27C2B5] transition-colors duration-200"

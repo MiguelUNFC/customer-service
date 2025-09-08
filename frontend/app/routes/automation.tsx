@@ -5,20 +5,30 @@ const SHEET_URL =
 
 const API_URL = (import.meta as any).env?.VITE_API_URL || "http://127.0.0.1:8000";
 const RUN_ENDPOINT = `${API_URL}/api/run-automation/`;
+const MONDAY_ENDPOINT = `${API_URL}/api/run-monday/`;
+
+type Status = "idle" | "running" | "ok" | "error";
 
 export default function Automation() {
-  const [status, setStatus] = useState<"idle" | "running" | "ok" | "error">("idle");
-  const [message, setMessage] = useState("");
+  const [statusMain, setStatusMain] = useState<Status>("idle");
+  const [messageMain, setMessageMain] = useState("");
 
-  const runAutomation = async () => {
+  const [statusMonday, setStatusMonday] = useState<Status>("idle");
+  const [messageMonday, setMessageMonday] = useState("");
+
+  const run = async (
+    endpoint: string,
+    setStatus: (s: Status) => void,
+    setMessage: (m: string) => void
+  ) => {
     try {
       setStatus("running");
       setMessage("Starting…");
-      const res = await fetch(RUN_ENDPOINT, { method: "POST" });
+      const res = await fetch(endpoint, { method: "POST" });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data?.detail || `HTTP ${res.status}`);
       setStatus("ok");
-      setMessage(data?.detail || "Automation started.");
+      setMessage(data?.detail || "Process started.");
     } catch (e: any) {
       setStatus("error");
       setMessage(e?.message || "Failed to start");
@@ -27,9 +37,10 @@ export default function Automation() {
 
   return (
     <main className="max-w-5xl mx-auto px-4 py-12">
-      <h1 className="text-3xl sm:text-4xl font-bold">Run Automation</h1>
-      <p className="mt-2 text-hh-gray">Open the sheet or trigger the workflow.</p>
+      <h1 className="text-3xl sm:text-4xl font-bold">Run Automations</h1>
+      <p className="mt-2 text-hh-gray">Open the sheet or trigger a workflow.</p>
 
+      {/* Sheet link */}
       <a
         href={SHEET_URL}
         target="_blank"
@@ -39,29 +50,57 @@ export default function Automation() {
         Support Task Toronto 📄
       </a>
 
-      <div className="mt-6">
+      {/* Buttons row */}
+      <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+        {/* Button: Main Automation (final.py) */}
         <button
-          onClick={runAutomation}
-          disabled={status === "running"}
+          onClick={() => run(RUN_ENDPOINT, setStatusMain, setMessageMain)}
+          disabled={statusMain === "running"}
           className={`rounded-2xl px-8 py-4 text-lg font-semibold text-white bg-[#27C2B5] transition ${
-            status === "running" ? "opacity-70 cursor-wait" : "hover:opacity-95"
+            statusMain === "running" ? "opacity-70 cursor-wait" : "hover:opacity-95"
           }`}
         >
-          {status === "running" ? "Running…" : "Run the Automation"}
+          {statusMain === "running" ? "Running…" : "Medallion Automation"}
+        </button>
+
+        {/* Button: Monday (monday.py) */}
+        <button
+          onClick={() => run(MONDAY_ENDPOINT, setStatusMonday, setMessageMonday)}
+          disabled={statusMonday === "running"}
+          className={`rounded-2xl px-8 py-4 text-lg font-semibold text-white bg-[#2563eb] transition ${
+            statusMonday === "running" ? "opacity-70 cursor-wait" : "hover:opacity-95"
+          }`}
+        >
+          {statusMonday === "running" ? "Running…" : "Run Monday Script"}
         </button>
       </div>
 
-      {status !== "idle" && (
+      {/* Status cards */}
+      {statusMain !== "idle" && (
         <div
           className={`mt-6 rounded-xl border p-4 text-sm ${
-            status === "ok"
+            statusMain === "ok"
               ? "border-green-200 bg-green-50 text-green-800"
-              : status === "error"
+              : statusMain === "error"
               ? "border-red-200 bg-red-50 text-red-800"
               : "border-gray-200 bg-white text-gray-700"
           }`}
         >
-          {message}
+          <strong>Main Automation:</strong> {messageMain}
+        </div>
+      )}
+
+      {statusMonday !== "idle" && (
+        <div
+          className={`mt-4 rounded-xl border p-4 text-sm ${
+            statusMonday === "ok"
+              ? "border-green-200 bg-green-50 text-green-800"
+              : statusMonday === "error"
+              ? "border-red-200 bg-red-50 text-red-800"
+              : "border-gray-200 bg-white text-gray-700"
+          }`}
+        >
+          <strong>Monday Script:</strong> {messageMonday}
         </div>
       )}
     </main>
