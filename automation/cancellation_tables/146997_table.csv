@@ -1,0 +1,13 @@
+Title,Amount,Paid,Due Date
+Title,Amount,Paid,Due Date
+Last Rent,"C$1,455",C$0,2025-07-13
+Service Fee,C$200,C$200,2025-07-13
+Key Deposit,C$150,C$150,2025-07-13
+1st Rent,"C$1,455",C$0,2025-09-01
+2nd Rent,"C$1,455",C$0,2025-10-01
+3rd Rent,"C$1,455",C$0,2025-11-01
+4th Rent,C$0,C$0,2025-12-01
+
+Total,"C$6,170"
+Paid,C$350
+Remain,"C$5,820"

@@ -124,3 +124,42 @@ def booking_payments_csv(request):
         return HttpResponseNotFound("CSV not found")
 
     return FileResponse(open(path, "rb"), as_attachment=True, filename=f"{booking_id}_table.csv")
+
+# make /automation importable
+AUTOMATION_DIR = os.path.normpath(os.path.join(settings.BASE_DIR, "..", "automation"))
+if AUTOMATION_DIR not in sys.path:
+    sys.path.append(AUTOMATION_DIR)
+
+from calculator import compute_moveout_quote, email_moveout_quote as send_moveout_email
+
+@csrf_exempt
+def calc_moveout(request):
+    if request.method != "POST":
+        return JsonResponse({"detail": "Method not allowed"}, status=405)
+    try:
+        payload = json.loads(request.body.decode("utf-8") or "{}")
+        booking_id = str(payload.get("booking_id", "")).strip()
+        move_out_iso = str(payload.get("move_out_date", "")).strip()
+        if not booking_id or not move_out_iso:
+            return HttpResponseBadRequest("booking_id and move_out_date are required (YYYY-MM-DD).")
+        data = compute_moveout_quote(booking_id, move_out_iso)
+        return JsonResponse(data)
+    except Exception as e:
+        return JsonResponse({"detail": str(e)}, status=500)
+
+
+@csrf_exempt
+def email_moveout_quote(request):
+    if request.method != "POST":
+        return JsonResponse({"detail": "Method not allowed"}, status=405)
+    try:
+        payload = json.loads(request.body.decode("utf-8") or "{}")
+        email = str(payload.get("email", "")).strip()
+        booking_id = str(payload.get("booking_id", "")).strip()
+        move_out_iso = str(payload.get("move_out_date", "")).strip()
+        if not (email and booking_id and move_out_iso):
+            return HttpResponseBadRequest("email, booking_id, move_out_date are required.")
+        send_moveout_email(email, booking_id, move_out_iso)
+        return JsonResponse({"detail": "Email sent."})
+    except Exception as e:
+        return JsonResponse({"detail": str(e)}, status=500)
