@@ -6,6 +6,7 @@ const SHEET_URL =
 const API_URL = (import.meta as any).env?.VITE_API_URL || "http://127.0.0.1:8000";
 const RUN_ENDPOINT = `${API_URL}/api/run-automation/`;
 const MONDAY_ENDPOINT = `${API_URL}/api/run-monday/`;
+const CAPREIT_ENDPOINT = `${API_URL}/api/run-capreit/`;
 
 type Status = "idle" | "running" | "ok" | "error";
 
@@ -15,6 +16,9 @@ export default function Automation() {
 
   const [statusMonday, setStatusMonday] = useState<Status>("idle");
   const [messageMonday, setMessageMonday] = useState("");
+
+  const [statusCapreit, setStatusCapreit] = useState<Status>("idle");
+  const [messageCapreit, setMessageCapreit] = useState("");
 
   const run = async (
     endpoint: string,
@@ -51,7 +55,7 @@ export default function Automation() {
       </a>
 
       {/* Buttons row */}
-      <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div className="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-4">
         {/* Button: Main Automation (final.py) */}
         <button
           onClick={() => run(RUN_ENDPOINT, setStatusMain, setMessageMain)}
@@ -72,6 +76,18 @@ export default function Automation() {
           }`}
         >
           {statusMonday === "running" ? "Running…" : "Run Monday Script"}
+        </button>
+
+        {/* Button: CAPREIT (capreit_portal_min.py) */}
+        <button
+          onClick={() => run(CAPREIT_ENDPOINT, setStatusCapreit, setMessageCapreit)}
+          disabled={statusCapreit === "running"}
+          className={`rounded-2xl px-8 py-4 text-lg font-semibold text-white transition ${
+            statusCapreit === "running" ? "opacity-70 cursor-wait" : "hover:opacity-95"
+          }`}
+          style={{ backgroundColor: "#5578AA" }}
+        >
+          {statusCapreit === "running" ? "Running…" : "Run CAPREIT Login"}
         </button>
       </div>
 
@@ -101,6 +117,20 @@ export default function Automation() {
           }`}
         >
           <strong>Monday Script:</strong> {messageMonday}
+        </div>
+      )}
+
+      {statusCapreit !== "idle" && (
+        <div
+          className={`mt-4 rounded-xl border p-4 text-sm ${
+            statusCapreit === "ok"
+              ? "border-green-200 bg-green-50 text-green-800"
+              : statusCapreit === "error"
+              ? "border-red-200 bg-red-50 text-red-800"
+              : "border-gray-200 bg-white text-gray-700"
+          }`}
+        >
+          <strong>CAPREIT:</strong> {messageCapreit}
         </div>
       )}
     </main>

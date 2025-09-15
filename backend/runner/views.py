@@ -163,3 +163,27 @@ def email_moveout_quote(request):
         return JsonResponse({"detail": "Email sent."})
     except Exception as e:
         return JsonResponse({"detail": str(e)}, status=500)
+    
+    # --- add near your other script paths ---
+DEFAULT_CAPREIT_SCRIPT = os.path.normpath(
+    os.path.join(settings.BASE_DIR, "..", "automation", "capreit.py")
+)
+CAPREIT_SCRIPT_PATH = os.getenv("RUNNER_CAPREIT_SCRIPT_PATH", DEFAULT_CAPREIT_SCRIPT)
+
+@csrf_exempt
+def run_capreit(request):
+    if request.method != "POST":
+        return JsonResponse({"detail": "Method not allowed"}, status=405)
+    if not os.path.exists(CAPREIT_SCRIPT_PATH):
+        return JsonResponse({"detail": f"Script not found at {CAPREIT_SCRIPT_PATH}"}, status=404)
+    try:
+        cmd = [sys.executable, "-u", CAPREIT_SCRIPT_PATH]
+        subprocess.Popen(
+            cmd,
+            cwd=os.path.dirname(CAPREIT_SCRIPT_PATH),
+            creationflags=CREATE_NEW_CONSOLE  # so you can see it on Windows
+        )
+        return JsonResponse({"detail": "CAPREIT automation started."})
+    except Exception as e:
+        return JsonResponse({"detail": f"Failed to start: {e}"}, status=500)
+

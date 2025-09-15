@@ -1,4 +1,4 @@
-# capreit.py
+# capreit_portal_min.py
 from selenium import webdriver
 from selenium.webdriver.common.by import By
 from selenium.webdriver.chrome.service import Service
@@ -6,54 +6,64 @@ from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.chrome.options import Options
 from webdriver_manager.chrome import ChromeDriverManager
-import time
 
-BASE_URL = "https://www.capreit.ca/"
-LOGIN_LINK_XPATH = "/html/body/header/div[1]/div/div/a"
+PORTAL_URL = "https://capreit.residentonline.ca/"
+EMAIL_VAL   = "HC02duplex@harringtonhousing.com"
+PASS_VAL    = "Housing2023."
 
-CAPREIT_EMAIL = "HC02duplex@harringtonhousing.com"
-CAPREIT_PASSWORD = "Housing2023."
+FAST_WAIT = 15  # bump to 20 if needed
 
 def main():
-    options = Options()
-    options.headless = False
-    options.add_argument("--start-maximized")
-    service = Service(ChromeDriverManager().install())
-    driver = webdriver.Chrome(service=service, options=options)
+    chrome_opts = Options()
+    chrome_opts.headless = False
+    chrome_opts.add_argument("--start-maximized")
+    chrome_opts.add_experimental_option("detach", True)  # keep browser open
+    chrome_opts.set_capability("pageLoadStrategy", "eager")
 
-    driver.get(BASE_URL)
+    driver = webdriver.Chrome(service=Service(ChromeDriverManager().install()),
+                              options=chrome_opts)
 
-    # Click login link
-    login_link = WebDriverWait(driver, 15).until(
-        EC.element_to_be_clickable((By.XPATH, LOGIN_LINK_XPATH))
+    driver.get(PORTAL_URL)
+
+    # Wait for DOM
+    WebDriverWait(driver, FAST_WAIT).until(
+        lambda d: d.execute_script("return document.readyState") in ("interactive", "complete")
     )
-    login_link.click()
-    print("Clicked login link.")
-    time.sleep(3)
 
-    # Fill email
-    email_input = WebDriverWait(driver, 20).until(
-        EC.presence_of_element_located((By.XPATH, "//*[@id='username']"))
+    # Login
+    email = WebDriverWait(driver, FAST_WAIT).until(
+        EC.element_to_be_clickable((By.CSS_SELECTOR, "input[type='email'], #Email, input[name='Email']"))
     )
-    email_input.clear()
-    email_input.send_keys(CAPREIT_EMAIL)
-
-    # Fill password
-    password_input = WebDriverWait(driver, 20).until(
-        EC.presence_of_element_located((By.XPATH, "//*[@id='password']"))
+    password = WebDriverWait(driver, FAST_WAIT).until(
+        EC.element_to_be_clickable((By.CSS_SELECTOR, "input[type='password'], #Password, input[name='Password']"))
     )
-    password_input.clear()
-    password_input.send_keys(CAPREIT_PASSWORD)
+    email.clear(); email.send_keys(EMAIL_VAL)
+    password.clear(); password.send_keys(PASS_VAL)
 
-    # Click login button
-    login_btn = WebDriverWait(driver, 20).until(
-        EC.element_to_be_clickable((By.XPATH, "//*[@id='root']/div[2]/div/div/div/div[2]/div/div/div[1]/form/div/div[4]/div/button[2]"))
+    submit = WebDriverWait(driver, FAST_WAIT).until(
+        EC.element_to_be_clickable((By.CSS_SELECTOR, "button[type='submit'], input[type='submit']"))
     )
-    login_btn.click()
-    print("Login submitted.")
+    submit.click()
 
-    # Let you see the result
-    time.sleep(10)
+    # Wait for post-login redirect
+    WebDriverWait(driver, FAST_WAIT).until(lambda d: d.current_url != PORTAL_URL)
+    print("Login submitted ✅")
+
+    # --- Step 1: click close button ---
+    close_btn = WebDriverWait(driver, FAST_WAIT).until(
+        EC.element_to_be_clickable((By.XPATH, "//*[@id='close-button']/div/span"))
+    )
+    close_btn.click()
+    print("Clicked close button ✅")
+
+    # --- Step 2: click second button ---
+    second_btn = WebDriverWait(driver, FAST_WAIT).until(
+        EC.element_to_be_clickable((By.XPATH, "//*[@id='root']/div[2]/div[2]/div/div/div/div/div[1]/div[8]/div/div[2]/div[1]/div/div[2]/button/span[1]"))
+    )
+    second_btn.click()
+    print("Clicked second button ✅")
+
+    print("All actions done. Browser will stay open.")
 
 if __name__ == "__main__":
     main()
